@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="CWA Help Desk Appointment Booking Form">
+    <meta name="keywords" content="help desk, appointment, CWA, Swinburne">
+    <meta name="author" content="Saifur Rahman Tamim">
+    <title>CWA Help Desk Appointment</title>
+</head>
+<body>
+
+    <a href="http://www.swin.edu.au">
+        <img src="images/logo.png" alt="Swinburne University of Technology Logo">
+    </a>
+
+    <h1>CWA Help Desk Appointment</h1>
+
+    <p>The Help Desk is located in ATC620. Open 10:30 to 19:00 Monday to Friday</p>
+    <p>Check Blackboard for when CWA tutors will be there.</p>
+
+    <form action="" method="post">
+
+        <!-- Student Details -->
+        <fieldset>
+            <legend>Student details</legend>
+
+            <label for="studentid">Student ID</label>
+            <input type="text" id="studentid" name="studentid"
+                   required
+                   pattern="\d{7,10}"
+                   title="Student ID must be between 7 and 10 digits">
+            <br><br>
+
+            <label for="givenname">Given Name</label>
+            <input type="text" id="givenname" name="givenname"
+                   maxlength="15"
+                   required
+                   pattern="[A-Za-z]+"
+                   title="Given name must contain alphabetical characters only">
+
+            <label for="familyname">Family Name</label>
+            <input type="text" id="familyname" name="familyname"
+                   maxlength="15"
+                   required
+                   pattern="[A-Za-z]+"
+                   title="Family name must contain alphabetical characters only">
+        </fieldset>
+
+        <br>
+
+        <!-- Unit Selection -->
+        <fieldset>
+            <legend>Your unit</legend>
+
+            <input type="radio" id="cos10011" name="unit" value="COS10011" required>
+            <label for="cos10011">COS10011</label>
+
+            <input type="radio" id="cos60004" name="unit" value="COS60004">
+            <label for="cos60004">COS60004</label>
+
+            <input type="radio" id="cos60007" name="unit" value="COS60007">
+            <label for="cos60007">COS60007</label>
+
+            <br><br>
+
+            <label for="tutor">Your Tutor</label>
+            <select id="tutor" name="tutor" required>
+                <option value="">Please Select</option>
+                <option value="alex">Alex</option>
+                <option value="sarah">Sarah</option>
+                <option value="james">James</option>
+                <option value="priya">Priya</option>
+                <option value="michael">Michael</option>
+            </select>
+        </fieldset>
+
+        <br>
+
+        <!-- Issue -->
+        <fieldset>
+            <legend>Issue</legend>
+
+            <input type="checkbox" id="html" name="issues[]" value="HTML" checked="checked">
+            <label for="html">HTML</label>
+
+            <input type="checkbox" id="css" name="issues[]" value="CSS">
+            <label for="css">CSS</label>
+
+            <input type="checkbox" id="javascript" name="issues[]" value="JavaScript">
+            <label for="javascript">JavaScript</label>
+
+            <input type="checkbox" id="php" name="issues[]" value="PHP">
+            <label for="php">PHP</label>
+
+            <input type="checkbox" id="mysql" name="issues[]" value="MySQL">
+            <label for="mysql">MySQL</label>
+
+            <br><br>
+
+            <label for="description">Description of Issue</label><br>
+            <textarea id="description" name="description" rows="5" cols="40"
+                      placeholder="Write description of your problem here..."></textarea>
+        </fieldset>
+
+        <br>
+
+        <!-- Preferred Date / Time -->
+        <fieldset>
+            <legend>Preferred Date / Time</legend>
+
+            <label for="date">Date</label>
+            <input type="text" id="date" name="date"
+                   placeholder="dd/mm/yyyy"
+                   pattern="\d{2}/\d{2}/\d{4}"
+                   title="Please enter date in dd/mm/yyyy format">
+
+            <br><br>
+
+            <label for="time">Time</label>
+            <input type="text" id="time" name="time"
+                   placeholder="00:00"
+                   pattern="([01]?[0-9]|2[0-3]):[0-5][0-9]"
+                   title="Please enter time in HH:MM format">
+        </fieldset>
+
+        <br>
+
+        <input type="submit" value="Book">
+        <input type="reset" value="Reset form">
+
+    </form>
+
+</body>
+</html>
